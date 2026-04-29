@@ -45,7 +45,8 @@ function createWindow() {
     height: 800,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
-      contextIsolation: true
+      contextIsolation: true,
+      devTools: false
     }
   });
 
@@ -53,6 +54,26 @@ function createWindow() {
 
   // Load your UI from client folder
   win.loadFile(path.join(__dirname, "client/index.html"));
+
+  // Disable developer tools and refresh shortcuts
+  win.webContents.on("before-input-event", (event, input) => {
+    // Block F5 refresh
+    if (input.keyCode === 116) { // F5
+      event.preventDefault();
+    }
+    // Block Ctrl+R or Cmd+R refresh
+    if ((input.control || input.meta) && input.key === "r") {
+      event.preventDefault();
+    }
+    // Block Ctrl+Shift+R or Cmd+Shift+R hard refresh
+    if ((input.control || input.meta) && input.shift && input.key === "r") {
+      event.preventDefault();
+    }
+    // Block F12 dev tools
+    if (input.keyCode === 123) {
+      event.preventDefault();
+    }
+  });
 
   // 🔥 Disabled auto-start to keep mic OFF by default
   // startWakeWord(win);

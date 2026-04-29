@@ -345,6 +345,18 @@ function speak(textToSpeak, onEndCallback, shouldStopAfter = false) {
 
 
 window.addEventListener("keydown", (e) => {
+  // Block F5 refresh
+  if (e.key === "F5") {
+    e.preventDefault();
+    return false;
+  }
+
+  // Block Ctrl+R refresh
+  if ((e.ctrlKey || e.metaKey) && e.key === "r") {
+    e.preventDefault();
+    return false;
+  }
+
   if (e.key === "F8") {  // press F8 to activate wake mode
     recognition.start();
   }
@@ -956,7 +968,16 @@ async function handleUserMessage() {
 // -------------------- SIDEBAR / INIT --------------------
 function toggleSidebar() {
   const sb = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
   if (sb) sb.classList.toggle("active");
+  if (overlay) overlay.classList.toggle("active");
+}
+
+function closeSidebar() {
+  const sb = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
+  if (sb) sb.classList.remove("active");
+  if (overlay) overlay.classList.remove("active");
 }
 
 function initChat() {
@@ -1180,6 +1201,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const menuToggle = document.getElementById("menu-toggle");
   if (menuToggle) menuToggle.onclick = toggleSidebar;
+
+  // Close sidebar when clicking overlay
+  const sidebarOverlay = document.getElementById("sidebar-overlay");
+  if (sidebarOverlay) sidebarOverlay.onclick = closeSidebar;
+
+  // Close sidebar when clicking on a chat item
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".chat-item-left")) {
+      closeSidebar();
+    }
+  });
 
   const settingsBtn = document.getElementById("settings-btn");
   if (settingsBtn) settingsBtn.onclick = () => alert("Settings coming soon! 🎨");

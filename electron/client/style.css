@@ -26,7 +26,20 @@ body {
   overflow: hidden;
 }
 
-/* Sidebar Styles */
+/* Sidebar overlay for mobile (for closing sidebar when clicking outside) */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* Sidebar close animation */
 .sidebar {
   width: 280px;
   background: #0f1419;
@@ -36,6 +49,10 @@ body {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #1da1f2 transparent;
+}
+
+.sidebar.active {
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
 }
 
 .sidebar::-webkit-scrollbar {
@@ -65,11 +82,25 @@ body {
 
 .menu-toggle {
   display: none;
-  background: none;
+  background: transparent;
   border: none;
-  color: #1da1f2;
+  color: #333;
   font-size: 24px;
   cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  margin-right: 6px;
+}
+
+.menu-toggle:hover {
+  background: transparent;
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+.menu-toggle:active {
+  transform: scale(0.95);
 }
 
 /* Account Section */
@@ -705,11 +736,193 @@ footer {
   font-weight: 500;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
+/* ============ RESPONSIVE BREAKPOINTS ============ */
+
+/* Desktop - Large screens (1200px and above) */
+@media (min-width: 1200px) {
   .container {
+    max-width: 100%;
+    height: 95vh;
+  }
+
+  .sidebar {
+    width: 300px;
+  }
+
+  .navbar h1 {
+    font-size: 26px;
+  }
+
+  .chat-message {
+    max-width: 60%;
+    font-size: 15px;
+  }
+
+  .nav-select,
+  .nav-btn {
+    font-size: 14px;
+  }
+}
+
+/* Tablet - Large tablets (768px to 1199px) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .container {
+    max-width: 100%;
+    height: 95vh;
+    border-radius: 8px;
+  }
+
+  body {
+    padding: 10px;
+  }
+
+  .sidebar {
+    width: 240px;
+  }
+
+  .navbar h1 {
+    font-size: 22px;
+  }
+
+  .nav-select {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  .nav-btn {
+    font-size: 16px;
+    padding: 6px 10px;
+  }
+
+  .chat-message {
+    max-width: 70%;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  #chatbot-messages {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  #chatbot-input-area {
+    padding: 12px 16px;
+  }
+
+  footer {
+    font-size: 12px;
+    padding: 10px 16px;
+  }
+}
+
+/* Tablet - Portrait (600px to 767px) */
+@media (min-width: 600px) and (max-width: 767px) {
+  .container {
+    max-width: 100%;
     height: 100vh;
-    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .navbar {
+    padding: 8px 12px;
+  }
+
+  .navbar h1 {
+    font-size: 18px;
+  }
+
+  .nav-logo {
+    font-size: 24px;
+  }
+
+  .nav-select {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .nav-btn {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+
+  .account-avatar {
+    font-size: 28px;
+    min-width: 36px;
+  }
+
+  .account-name {
+    font-size: 13px;
+  }
+
+  .account-email {
+    font-size: 11px;
+  }
+
+  .new-chat-btn {
+    margin: 12px 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .chat-history-section h3 {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .chat-item {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .chat-message {
+    max-width: 80%;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  #chatbot-messages {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .input-wrapper {
+    padding: 4px 6px 4px 16px;
+  }
+
+  .mic-button,
+  .send-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  #chatbot-input {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+
+  #chatbot-input-area {
+    padding: 10px 12px;
+  }
+
+  footer {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+}
+
+/* Mobile - Medium phones (481px to 599px) */
+@media (min-width: 481px) and (max-width: 599px) {
+  .container {
+    max-width: 100%;
+    height: 100vh;
     border-radius: 0;
   }
 
@@ -726,7 +939,7 @@ footer {
     transform: translateX(-100%);
     transition: transform 0.3s ease;
     z-index: 1000;
-    width: 260px;
+    width: 180px;
   }
 
   .sidebar.active {
@@ -737,102 +950,313 @@ footer {
     display: block;
   }
 
-  h1 {
-    font-size: 20px;
-    padding: 14px;
+  .navbar {
+    padding: 6px 10px;
   }
 
-  #chatbot-header {
+  .navbar h1 {
     font-size: 14px;
-    padding: 12px 16px;
+    white-space: nowrap;
   }
 
-  #chatbot-messages {
-    padding: 12px 12px;
-    gap: 8px;
+  .nav-logo {
+    font-size: 22px;
+  }
+
+  .nav-select {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+
+  .nav-btn {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+
+  .account-avatar {
+    font-size: 24px;
+    min-width: 32px;
+  }
+
+  .account-name {
+    font-size: 12px;
+  }
+
+  .account-email {
+    font-size: 10px;
+  }
+
+  .new-chat-btn {
+    margin: 10px 6px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .chat-history-section h3 {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .chat-item {
+    font-size: 11px;
+    padding: 5px 10px;
   }
 
   .chat-message {
     max-width: 85%;
-    font-size: 13px;
-    padding: 8px 12px;
+    font-size: 12px;
+    padding: 7px 11px;
   }
 
-  #chatbot-input-area {
-    padding: 10px 12px;
+  #chatbot-messages {
+    padding: 10px;
     gap: 6px;
   }
 
-  #chatbot-input {
-    font-size: 13px;
-    padding: 8px 14px;
-    border-radius: 20px;
+  .input-wrapper {
+    padding: 3px 4px 3px 14px;
+    border-radius: 24px;
   }
 
-  #chatbot-send-btn {
-    font-size: 11px;
-    padding: 8px 16px;
-    border-radius: 20px;
+  .mic-button,
+  .send-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  #chatbot-input {
+    font-size: 12px;
+    padding: 6px 0;
+  }
+
+  #chatbot-input-area {
+    padding: 8px 10px;
   }
 
   footer {
-    font-size: 11px;
-    padding: 8px 12px;
+    font-size: 10px;
+    padding: 6px 10px;
   }
 }
 
-@media (max-width: 600px) {
-  body {
-    padding: 8px;
+/* Mobile - Small phones (up to 480px) */
+@media (max-width: 480px) {
+  .container {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
   }
 
-  .container {
+  body {
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
     height: 100vh;
     max-height: 100vh;
-    border-radius: 8px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    width: 160px;
   }
 
-  h1 {
-    font-size: 20px;
-    padding: 14px;
+  .sidebar.active {
+    transform: translateX(0);
   }
 
-  #chatbot-header {
-    font-size: 13px;
-    padding: 10px 14px;
+  .sidebar::-webkit-scrollbar {
+    width: 4px;
   }
 
-  #chatbot-messages {
-    padding: 12px 12px;
-    gap: 8px;
+  .menu-toggle {
+    display: block;
   }
 
-  .chat-message {
-    max-width: 85%;
-    font-size: 13px;
-    padding: 8px 12px;
-  }
-
-  #chatbot-input-area {
-    padding: 10px 12px;
+  .navbar {
+    padding: 5px 8px;
     gap: 6px;
   }
 
-  #chatbot-input {
-    font-size: 13px;
-    padding: 8px 14px;
-    border-radius: 20px;
+  .nav-left {
+    gap: 6px;
   }
 
-  #chatbot-send-btn {
+  .navbar h1 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0px;
+    white-space: nowrap;
+  }
+
+  .nav-logo {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .nav-right {
+    gap: 4px;
+  }
+
+  .nav-select {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+
+  .nav-select option {
+    font-size: 12px;
+  }
+
+  .nav-btn {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+
+  .account-section {
+    padding: 2px;
+    padding-left: 10px;
+  }
+
+  .account-avatar {
+    font-size: 20px;
+    min-width: 28px;
+  }
+
+  .account-info {
+    min-width: 0;
+  }
+
+  .account-name {
     font-size: 11px;
-    padding: 8px 16px;
+  }
+
+  .account-email {
+    font-size: 9px;
+  }
+
+  .new-chat-btn {
+    margin: 8px 4px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .new-chat-btn span {
+    font-size: 10px;
+  }
+
+  .chat-history-section h3 {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .chat-item {
+    font-size: 10px;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .chat-menu-btn {
+    font-size: 16px;
+    padding: 4px;
+  }
+
+  .chat-message {
+    max-width: 88%;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 14px;
+  }
+
+  #chatbot-messages {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  #chatbot-messages::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .input-wrapper {
+    padding: 3px 3px 3px 12px;
     border-radius: 20px;
+    gap: 3px;
+  }
+
+  .mic-button,
+  .send-button {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .mic-button svg,
+  .send-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  #chatbot-input {
+    font-size: 11px;
+    padding: 5px 0;
+  }
+
+  #chatbot-input::placeholder {
+    font-size: 10px;
+  }
+
+  #chatbot-input-area {
+    padding: 6px 8px;
   }
 
   footer {
+    font-size: 9px;
+    padding: 5px 8px;
+  }
+}
+
+/* Extra small phones (up to 360px) */
+@media (max-width: 360px) {
+  .navbar h1 {
+    font-size: 12px;
+    display: none;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+  }
+
+  .nav-select {
+    display: none;
+  }
+
+  .nav-btn {
     font-size: 11px;
-    padding: 8px 12px;
+    padding: 2px 4px;
+  }
+
+  .account-name {
+    font-size: 10px;
+  }
+
+  .account-email {
+    font-size: 8px;
+  }
+
+  .new-chat-btn span {
+    font-size: 9px;
+  }
+
+  .chat-message {
+    max-width: 90%;
+    font-size: 10px;
+    padding: 5px 9px;
+  }
+
+  #chatbot-input {
+    font-size: 10px;
   }
 }
 
@@ -1110,23 +1534,52 @@ footer {
   color: #8899a6;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
+/* Auth Modal - Tablet & Desktop Responsive */
+@media (min-width: 600px) {
   .auth-modal {
-    max-width: 90%;
+    max-width: 450px;
   }
 
   .auth-modal-content {
-    padding: 24px;
+    padding: 32px;
   }
 
   .auth-form h2 {
-    font-size: 20px;
+    font-size: 26px;
   }
 
   .auth-form input {
-    font-size: 13px;
-    padding: 10px 12px;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .auth-submit-btn {
+    font-size: 14px;
+    padding: 12px 20px;
+  }
+
+  .user-avatar-large {
+    font-size: 64px;
+  }
+}
+
+/* Auth Modal - Medium phones (481px to 599px) */
+@media (min-width: 481px) and (max-width: 599px) {
+  .auth-modal {
+    max-width: 85%;
+  }
+
+  .auth-modal-content {
+    padding: 28px;
+  }
+
+  .auth-form h2 {
+    font-size: 22px;
+  }
+
+  .auth-form input {
+    font-size: 12px;
+    padding: 10px 14px;
   }
 
   .auth-submit-btn {
@@ -1135,7 +1588,103 @@ footer {
   }
 
   .user-avatar-large {
+    font-size: 56px;
+  }
+}
+
+/* Auth Modal - Small phones (up to 480px) */
+@media (max-width: 480px) {
+  .auth-modal {
+    max-width: 90%;
+  }
+
+  .auth-modal-content {
+    padding: 20px;
+  }
+
+  .auth-modal-close {
+    top: 8px;
+    right: 12px;
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .auth-form h2 {
+    font-size: 18px;
+    margin: 0 0 12px 0;
+  }
+
+  .auth-form input {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+
+  .auth-submit-btn {
+    font-size: 11px;
+    padding: 9px 14px;
+    margin-top: 6px;
+  }
+
+  .auth-toggle {
+    font-size: 11px;
+  }
+
+  .logged-in-header {
+    gap: 12px;
+    padding: 16px 0;
+    margin-bottom: 16px;
+  }
+
+  .user-avatar-large {
     font-size: 48px;
+  }
+
+  .user-info p:first-child {
+    font-size: 14px;
+  }
+
+  .user-info p:last-child {
+    font-size: 11px;
+  }
+}
+
+/* Voice Overlay - Mobile Responsive */
+@media (max-width: 600px) {
+  .voice-orb {
+    width: 140px;
+    height: 140px;
+  }
+
+  .voice-text {
+    font-size: 18px;
+    margin-top: 30px;
+  }
+
+  .voice-close-btn {
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .voice-orb {
+    width: 120px;
+    height: 120px;
+  }
+
+  .voice-text {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .voice-close-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
   }
 }
 

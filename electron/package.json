@@ -1,0 +1,21 @@
+{
+  "name": "chatty-ai",
+  "version": "1.0.0",
+  "description": "AI Voice Assistant with Wake-Word using Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@picovoice/porcupine-node": "^4.0.1",
+    "dotenv": "^17.2.3",
+    "mic": "^2.1.2",
+    "node-record-lpcm16": "^1.0.0",
+    "openai": "^6.22.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

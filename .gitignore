@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+
+# Test files
+test_*.js
+list_models.js
+
+# Logs
+*.log

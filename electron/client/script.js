@@ -788,7 +788,10 @@ function escapeHtml(text) {
 // -------------------- CHAT / AI CALL (demo) --------------------
 async function aiReply(userText) {
   try {
-    const serverUrl = "http://localhost:5001/chat";
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    // Replace the URL below with your actual Render deployment URL after deploying the backend
+    const backendBaseUrl = isLocalhost ? "http://localhost:5001" : "https://your-render-backend-url.onrender.com"; 
+    const serverUrl = `${backendBaseUrl}/chat`;
     const selectedModel = document.getElementById("model-select")?.value || "gemini-flash-latest";
     const payload = {
       message: userText,

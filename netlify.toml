@@ -1,0 +1,3 @@
+[build]
+  base = "electron/client"
+  publish = "."

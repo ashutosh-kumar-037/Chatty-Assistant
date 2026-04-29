@@ -789,8 +789,8 @@ function escapeHtml(text) {
 async function aiReply(userText) {
   try {
     const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    // Replace the URL below with your actual Render deployment URL after deploying the backend
-    const backendBaseUrl = isLocalhost ? "http://localhost:5001" : "https://your-render-backend-url.onrender.com"; 
+    // BACKEND_URL_PLACEHOLDER will be replaced by Netlify during build
+    const backendBaseUrl = isLocalhost ? "http://localhost:5001" : "BACKEND_URL_PLACEHOLDER"; 
     const serverUrl = `${backendBaseUrl}/chat`;
     const selectedModel = document.getElementById("model-select")?.value || "gemini-flash-latest";
     const payload = {

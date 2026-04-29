@@ -1,3 +1,4 @@
 [build]
   base = "electron/client"
+  command = "sed -i 's|BACKEND_URL_PLACEHOLDER|'\"$RENDER_BACKEND_URL\"'|g' script.js"
   publish = "."
